@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   # The `coding` IDE's clipboard (config/common/home.nix imports the IDE). This
@@ -12,4 +12,11 @@
     enable = true;
     nix-direnv.enable = true;
   };
+
+  # GitHub CLI. Also git's credential helper for github.com over HTTPS, once
+  # `gh auth login` has been run.
+  programs.gh.enable = true;
+
+  # Blender, for scripts and renders without a window: `blender --background`.
+  home.packages = [ pkgs.blender ];
 }
