@@ -17,6 +17,10 @@
   # `gh auth login` has been run.
   programs.gh.enable = true;
 
-  # Blender, for scripts and renders without a window: `blender --background`.
-  home.packages = [ pkgs.blender ];
+  home.packages = [
+    # Blender, for scripts and renders without a window: `blender --background`.
+    pkgs.blender
+    # OpenAI's coding agent, `codex`.
+    pkgs.codex
+  ];
 }
