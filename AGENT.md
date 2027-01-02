@@ -98,6 +98,9 @@ Standalone NixOS modules imported explicitly by profiles that need them:
 - `boot-efi.nix` — EFI boot loader
 - `locale-fr.nix` — French locale
 - `openssh.nix` — SSH daemon
+- `headless-display.nix` — virtual monitor for a machine with a GPU but no screen:
+  Mesa plus a headless Sway as the `headless-display` user service, whose socket
+  is always `WAYLAND_DISPLAY=headless` (homelab-1)
 - `user-qt1-server.nix` — user account setup for server hosts
 - `nix-settings.nix` — experimental features (always applied via `flake.nix`)
 - `claude-code.nix` — overlays `pkgs.claude-code` with the `claude-code` flake
@@ -115,6 +118,13 @@ One file here is a **Home Manager** module, imported by
   `programs.codingIde.clipboardProvider` (`wsl` | `pbcopy` | `osc52` | `none`)
   for its host — that also gates the Linux-only `wl-clipboard` dependency,
   which only the `wsl` provider pulls in.
+
+### Dev shells (`config/shells/`)
+
+Shells for projects that carry no flake of their own, exposed as
+`devShells.<linux system>.<name>` from `flake.nix`:
+- `amicitia.nix` — builds and runs Amicitia on the virtual monitor above; that
+  checkout loads it with a locally ignored `.envrc` (see README)
 
 ### The coding IDE lives in a separate flake
 
@@ -214,7 +224,7 @@ Consequences worth remembering:
 | wsl       | x86_64-linux   | nixos | WSL2, Docker, Zen Browser, bleu rootCA, Tailscale |
 | macos     | aarch64-darwin | home  | Determinate Nix on macOS, user `quentin`; coding-ide |
 | desktop   | x86_64-linux   | nixos | Workstation: Intel + NVIDIA, lanzaboote Secure Boot over TPM2-unlocked LUKS/LVM, niri + DankMaterialShell, Steam/gamescope; second user `cecile`; imports the configuration-manager flake |
-| homelab-1 | x86_64-linux   | nixos | Bare-metal server: static IP 192.168.1.230 + DNS + SSH; coding-ide; imports the Qt1-Infrastructure flake (microVM host; headscale, caddy, caddy-internal, monitoring guests; crowdsec; tailnet member) |
+| homelab-1 | x86_64-linux   | nixos | Bare-metal server: static IP 192.168.1.230 + DNS + SSH; coding-ide; virtual monitor for Amicitia development; imports the Qt1-Infrastructure flake (microVM host; headscale, caddy, caddy-internal, monitoring guests; crowdsec; tailnet member) |
 
 ### Special args available in all modules
 

@@ -61,6 +61,26 @@ sudo nixos-rebuild switch --flake .#homelab-1 \
 Adding a guest, joining the tailnet, and the guest network layout are
 documented in that repo's README.
 
+## homelab-1: Amicitia
+
+homelab-1 has a GPU but no screen. `config/modules/headless-display.nix` gives
+it a virtual 1920x1080 one: a headless Sway, run as the user service
+`headless-display`, that draws on the real GPU. `config/shells/amicitia.nix` is
+the dev shell with everything that
+[Amicitia](https://github.com/Q-t1/Amicitia) needs, and points programs at that
+screen. Once per checkout, let direnv load it:
+
+~~~
+cd ~/projects/Amicitia
+echo 'use flake ~/projects/devSystem#amicitia' > .envrc
+printf '/.envrc\n/.direnv/\n' >> .git/info/exclude
+direnv allow
+~~~
+
+After that `cargo run` works as in that repo's README, and `grim shot.png`
+captures the screen while the game runs. Without direnv, use
+`nix develop ~/projects/devSystem#amicitia`.
+
 ## desktop: the workstation host
 
 Everything dedicated to the `desktop` workstation — hardware, disks, Secure

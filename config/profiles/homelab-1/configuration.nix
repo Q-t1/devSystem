@@ -7,6 +7,7 @@
     # Qt1-Infrastructure repo.
     inputs.qt1-infrastructure.nixosModules.default
     ../../modules/boot-efi.nix
+    ../../modules/headless-display.nix
     ../../modules/locale-fr.nix
     ../../modules/openssh.nix
     ../../modules/user-qt1-server.nix

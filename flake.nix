@@ -175,6 +175,9 @@
     in
     flake-utils.lib.eachSystem systems (system: {
       formatter = nixpkgs.legacyPackages.${system}.nixfmt;
+      devShells = lib.optionalAttrs (lib.hasSuffix "-linux" system) {
+        amicitia = nixpkgs.legacyPackages.${system}.callPackage ./config/shells/amicitia.nix { };
+      };
     })
     // {
       homeConfigurations = lib.mapAttrs mkHome homeHosts;

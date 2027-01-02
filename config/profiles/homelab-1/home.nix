@@ -6,4 +6,10 @@
   # through OSC 52 terminal escapes — the copy lands in the clipboard of
   # whatever terminal is driving the session, not on the server.
   programs.codingIde.clipboardProvider = "osc52";
+
+  # Loads a project's dev shell on `cd`, e.g. the one for Amicitia.
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
 }
